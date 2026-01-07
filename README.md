@@ -134,7 +134,7 @@ VITE_REVERB_SCHEME="${REVERB_SCHEME}"
 
 The latest versions of Docker use `compose.yaml` and thus you should use `compose.override.yaml`. If you're still rocking an older version with `docker-compose.yaml`, you can use `docker-compose.override.yaml` instead.
 
-Basic (app + mailpit):
+#### Basic (app + mailpit):
 
 ```yaml
 services:
@@ -144,6 +144,7 @@ services:
       - "traefik.http.routers.PROJECTNAME.rule=Host(`PROJECTNAME.test`)"
       - "traefik.http.routers.PROJECTNAME.tls=true"
       - "traefik.http.routers.PROJECTNAME.entrypoints=websecure"
+      - "traefik.http.routers.PROJECTNAME.service=PROJECTNAME"
       - "traefik.http.services.PROJECTNAME.loadbalancer.server.port=80"
       - "traefik.docker.network=traefik"
     networks:
@@ -156,6 +157,7 @@ services:
       - "traefik.http.routers.PROJECTNAME-mail.rule=Host(`PROJECTNAME.test`)"
       - "traefik.http.routers.PROJECTNAME-mail.tls=true"
       - "traefik.http.routers.PROJECTNAME-mail.entrypoints=mailpit"
+      - "traefik.http.routers.PROJECTNAME-mail.service=PROJECTNAME-mail"
       - "traefik.http.services.PROJECTNAME-mail.loadbalancer.server.port=8025"
       - "traefik.docker.network=traefik"
     networks:
@@ -167,7 +169,9 @@ networks:
     external: true
 ```
 
-Full (app + mailpit + Vite + Reverb):
+#### Full (app + mailpit + Vite + Reverb):
+
+Note: when multiple services are defined on one container, you must explicitly link each router to its service.
 
 ```yaml
 services:
@@ -178,16 +182,19 @@ services:
       - "traefik.http.routers.PROJECTNAME.rule=Host(`PROJECTNAME.test`)"
       - "traefik.http.routers.PROJECTNAME.tls=true"
       - "traefik.http.routers.PROJECTNAME.entrypoints=websecure"
+      - "traefik.http.routers.PROJECTNAME.service=PROJECTNAME"
       - "traefik.http.services.PROJECTNAME.loadbalancer.server.port=80"
       # Vite HMR
       - "traefik.http.routers.PROJECTNAME-vite.rule=Host(`PROJECTNAME.test`)"
       - "traefik.http.routers.PROJECTNAME-vite.tls=true"
       - "traefik.http.routers.PROJECTNAME-vite.entrypoints=vite"
+      - "traefik.http.routers.PROJECTNAME-vite.service=PROJECTNAME-vite"
       - "traefik.http.services.PROJECTNAME-vite.loadbalancer.server.port=5173"
       # Reverb WebSockets
       - "traefik.http.routers.PROJECTNAME-reverb.rule=Host(`PROJECTNAME.test`)"
       - "traefik.http.routers.PROJECTNAME-reverb.tls=true"
       - "traefik.http.routers.PROJECTNAME-reverb.entrypoints=reverb"
+      - "traefik.http.routers.PROJECTNAME-reverb.service=PROJECTNAME-reverb"
       - "traefik.http.services.PROJECTNAME-reverb.loadbalancer.server.port=8080"
       - "traefik.docker.network=traefik"
     networks:
@@ -212,6 +219,8 @@ networks:
 ```
 
 Replace `PROJECTNAME` with your project identifier.
+
+> **Note**: The `.service=` labels explicitly link each router to its service. While technically optional when a container has only one service, we include them in both examples for consistency and to make upgrading from Basic to Full seamless.
 
 ### 3. Add DNS entry
 
