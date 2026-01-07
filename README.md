@@ -171,8 +171,6 @@ networks:
 
 #### Full (app + mailpit + Vite + Reverb):
 
-Note: when multiple services are defined on one container, you must explicitly link each router to its service.
-
 ```yaml
 services:
   laravel.test:
