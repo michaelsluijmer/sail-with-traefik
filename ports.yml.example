@@ -1,0 +1,6 @@
+projects:
+  myproject:
+    db: 3306
+    redis: 6379
+    domains:
+      - myproject.test

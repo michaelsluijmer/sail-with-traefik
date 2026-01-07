@@ -1,0 +1,11 @@
+### Certificates (generated, contain private keys) ###
+certs/*.pem
+
+### Project registry (machine-specific) ###
+ports.yml
+
+### IDE ###
+.idea/
+
+### macOS ###
+.DS_Store
