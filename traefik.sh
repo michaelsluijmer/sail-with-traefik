@@ -17,6 +17,8 @@ regenerate_certs() {
     while IFS= read -r domain; do
         [[ -n "$domain" ]] && domains+=("$domain")
     done < <(get_all_domains)
+
+    domains+=("traefik.test")
     
     if [[ ${#domains[@]} -eq 0 ]]; then
         echo "No domains registered, skipping certificate generation"
